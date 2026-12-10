@@ -19,7 +19,7 @@ if (!isset($pageTitle)) {
           rel="stylesheet">
 
     <link rel="stylesheet"
-          href="/DOANLTWEB/assets/css/style.css">
+          href="<?= appBaseUrl() ?>/assets/css/style.css">
 </head>
 <body>
 
@@ -33,7 +33,7 @@ if (!isset($pageTitle)) {
             <div class="user-info">
                 <i class="bi bi-person-circle"></i>
                 <span><?= htmlspecialchars($_SESSION['auth_user'] ?? 'Quản trị viên', ENT_QUOTES, 'UTF-8') ?></span>
-                <a class="btn btn-outline-secondary btn-sm" href="/DOANLTWEB/logout.php">Đăng xuất</a>
+                <a class="btn btn-outline-secondary btn-sm" href="<?= appBaseUrl() ?>/logout.php">Đăng xuất</a>
             </div>
         </div>
 

@@ -16,5 +16,5 @@ if (ini_get('session.use_cookies')) {
 }
 session_destroy();
 
-header('Location: /DOANLTWEB/login.php');
+header('Location: ' . appBaseUrl() . '/login.php');
 exit;

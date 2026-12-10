@@ -9,7 +9,7 @@ $demoPasswordHash = '$2y$10$4/7NTyHH4hWujBrRXnnpZOSakC1NXQ0tzKycEGOcE7E2KU0StuGj
 $error = '';
 
 if (($_SESSION['auth_user'] ?? null) === $demoUsername) {
-	header('Location: /DOANLTWEB/index.php');
+	header('Location: ' . appBaseUrl() . '/index.php');
 	exit;
 }
 
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		session_regenerate_id(true);
 		$_SESSION['auth_user'] = $demoUsername;
 		$_SESSION['csrf'] = bin2hex(random_bytes(32));
-		header('Location: /DOANLTWEB/index.php');
+		header('Location: ' . appBaseUrl() . '/index.php');
 		exit;
 	}
 
@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		<?php if ($error !== '') { ?>
 			<p class="error" role="alert"><?php echo e($error); ?></p>
 		<?php } ?>
-		<form method="post" action="/DOANLTWEB/login.php">
+		<form method="post" action="<?= appBaseUrl() ?>/login.php">
 			<input type="hidden" name="csrf" value="<?php echo e(csrfToken()); ?>">
 			<label for="username">Tài khoản</label>
 			<input type="text" id="username" name="username" autocomplete="username" required autofocus>

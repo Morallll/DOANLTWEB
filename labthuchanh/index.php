@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/../includes/auth.php';
+requireLogin();
+
 $pageTitle = 'Lab thực hành';
 require_once __DIR__ . '/../includes/header.php';
 
@@ -60,7 +63,11 @@ $labs = array(
 				<div class="card-body">
 					<ul class="mb-0">
 						<?php foreach ($files as $file => $label) { ?>
-							<li><a href="/DOANLTWEB/labthuchanh/<?php echo htmlspecialchars($file, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?></a></li>
+							<li>
+								<a href="<?= appBaseUrl() ?>/labthuchanh/<?php echo htmlspecialchars($file, ENT_QUOTES, 'UTF-8'); ?>">
+									<?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?>
+								</a>
+							</li>
 						<?php } ?>
 					</ul>
 				</div>
