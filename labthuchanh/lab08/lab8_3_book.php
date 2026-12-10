@@ -32,12 +32,8 @@ $messageType = 'success';
 $databaseError = '';
 
 try {
-	$pdo = new PDO(
-		'mysql:host=localhost;dbname=bookstore;charset=utf8mb4',
-		'root',
-		'',
-		array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION)
-	);
+	require_once __DIR__ . '/database_bookstore.php';
+	$pdo = connectBookstore();
 	$categories = $pdo->query('SELECT cat_id, cat_name FROM category ORDER BY cat_name')->fetchAll(PDO::FETCH_ASSOC);
 	$publishers = $pdo->query('SELECT pub_id, pub_name FROM publisher ORDER BY pub_name')->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $exception) {

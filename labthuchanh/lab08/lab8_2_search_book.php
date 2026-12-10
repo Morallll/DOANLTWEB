@@ -12,12 +12,8 @@ function escapeHtml($value)
 
 if ($submitted && $keyword !== '') {
 	try {
-		$pdo = new PDO(
-			'mysql:host=localhost;dbname=bookstore;charset=utf8mb4',
-			'root',
-			'',
-			array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION)
-		);
+		require_once __DIR__ . '/database_bookstore.php';
+		$pdo = connectBookstore();
 
 		$sql = 'SELECT book_id, book_name, price, img FROM book WHERE book_name LIKE :book_name ORDER BY book_name';
 		$stmt = $pdo->prepare($sql);

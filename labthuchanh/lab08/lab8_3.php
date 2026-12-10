@@ -39,10 +39,8 @@
         <?php
         // ------------------- KẾT NỐI CSDL -------------------
         try {
-            // Tạo đối tượng PDO kết nối đến database 'bookstore' với user 'root'
-            $pdh = new PDO("mysql:host=localhost; dbname=bookstore", "root", "");
-            // Thiết lập bộ mã UTF-8 để hiển thị tiếng Việt đúng
-            $pdh->query("set names 'utf8'");
+            require_once __DIR__ . '/database_bookstore.php';
+            $pdh = connectBookstore();
         } catch (Exception $e) {
             // Nếu kết nối thất bại thì báo lỗi và dừng chương trình
             echo $e->getMessage();
