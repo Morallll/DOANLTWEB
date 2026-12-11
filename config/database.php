@@ -28,7 +28,8 @@ try {
         $options
     );
 } catch (PDOException $e) {
-    error_log($e->getMessage());
+    error_log("DATABASE ERROR: " . $e->getMessage());
+    http_response_code(500);
     die("Ket noi database that bai!");
 }
 ?>
